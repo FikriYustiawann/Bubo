@@ -6,11 +6,11 @@
 
 ### Belajar perbandingan senilai dan berbalik nilai bersama burung hantu berkacamata biru.
 
-Aplikasi belajar bergaya Duolingo dengan mentor AI yang dipandu *Rigorous Mathematical Thinking*.
+Aplikasi belajar bergaya Duolingo dengan mentor AI yang dipandu *Rigorous Mathematical Thinking* (RMT).
 
 <br />
 
-[![Unduh APK](https://img.shields.io/badge/Unduh-APK%20Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/FikriYustiawann/bubo/releases/download/v1.0.0/Bubo-v1.0.0.apk)
+[![Unduh APK](https://img.shields.io/badge/Unduh-APK%20Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/FikriYustiawann/bubo/releases/download/v1.1.0/Bubo-v1.1.0.apk)
 [![Buka Aplikasi](https://img.shields.io/badge/Buka-Versi%20Web-1CB0F6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://fikriyustiawann.github.io/Bubo/)
 
 ![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?style=flat-square&logo=expo&logoColor=white)
@@ -24,9 +24,26 @@ Aplikasi belajar bergaya Duolingo dengan mentor AI yang dipandu *Rigorous Mathem
 
 ## ✨ Tentang Bubo
 
-Bubo membantu siswa memahami materi **perbandingan senilai** dan **berbalik nilai** dengan cara yang tidak membosankan. Siswa tidak memilih pilihan ganda, melainkan **mengetik jawabannya sendiri**, sementara Bubo memberi petunjuk bertahap saat siswa kesulitan.
+Bubo membantu siswa memahami materi **perbandingan senilai** dan **berbalik nilai** dengan cara yang tidak membosankan. Siswa tidak memilih pilihan ganda, melainkan **mengetik jawabannya sendiri**. Mentor AI, Bubo, membimbing lewat pertanyaan dan tidak langsung memberi jawaban.
 
-Bubo bisa dipasang di HP Android lewat file APK, atau langsung dibuka lewat browser tanpa perlu dipasang.
+Bubo dirancang mengikuti model **Rigorous Mathematical Thinking** (Kinard & Kozulin): siswa diajak berpikir melalui tahap **Input**, **Elaborasi**, dan **Output**, lalu merefleksikan cara berpikirnya sendiri.
+
+Aplikasi ini bisa dipasang di HP Android lewat file APK, atau dibuka langsung lewat browser.
+
+---
+
+## 🧠 Model Pembelajaran RMT
+
+| Tahap | Wujud di Bubo |
+|---|---|
+| **Analisis tugas** | Kartu penjelasan tiap unit, lalu layar **Rencanakan dulu** sebelum soal esai pertama (tidak dinilai) |
+| **Input** | Soal meminta siswa menandai yang diketahui, yang ditanya, dan satuannya |
+| **Elaborasi** | Siswa menemukan hubungan: naik bersama (senilai) atau naik-turun (berbalik nilai), dan menghitung nilai satuan |
+| **Output** | Jawaban esai yang harus diketik sendiri, dengan satuan dan pengecekan |
+| **Uji → mediasi → uji ulang** | Jawaban salah dibantu dengan penjelasan, lalu langsung diuji ulang dengan angka baru |
+| **Refleksi** | Tombol **Refleksi bareng Bubo** di akhir pelajaran, dan pilihan **Pantau strategimu** |
+
+Tiap soal dan balasan Bubo diberi lencana fasenya, dan halaman **Profil** menunjukkan fase mana yang sudah kuat dan mana yang perlu diperkuat.
 
 ---
 
@@ -35,7 +52,6 @@ Bubo bisa dipasang di HP Android lewat file APK, atau langsung dibuka lewat brow
 ### 🧭 Jalur Belajar
 
 - **4 unit dan 16 pelajaran**, dimulai dari kartu penjelasan lalu soal esai.
-- Setiap soal mengikuti tiga tahap berpikir: **Input**, **Elaborasi**, dan **Output**.
 - **Soal selalu baru.** Angka diacak setiap kali, dan jawaban dihitung otomatis.
 - **Pemeriksa jawaban fleksibel.** Format `48.000`, `48000`, `Rp48.000`, `9/2`, dan `4,5` sama-sama diterima.
 - **Petunjuk tiga tingkat:** arah berpikir, susunan hitungan, lalu langkah lengkap.
@@ -48,7 +64,7 @@ Bubo bisa dipasang di HP Android lewat file APK, atau langsung dibuka lewat brow
 
 ### 📚 Materi
 
-- **9 topik bacaan** dengan contoh soal berlangkah: rasio, tiga besaran, senilai, skala, berbalik nilai, laju jarak waktu, grafik, cara membedakan keduanya, dan strategi 4 langkah.
+- **9 topik bacaan** dengan contoh soal berlangkah.
 - **Lab Senilai** dan **Lab Berbalik Nilai** untuk mencoba sendiri dan melihat perubahannya.
 - **Lembar rumus** berupa 17 kartu yang bisa dibalik dan dibagikan.
 - **Glosarium** 17 istilah yang bisa dicari.
@@ -61,6 +77,13 @@ Bubo bisa dipasang di HP Android lewat file APK, atau langsung dibuka lewat brow
 - Siswa bisa **memotret soal** dari kamera atau galeri, atau melampirkan berkas teks.
 - Balasan tampil rapi lengkap dengan huruf tebal, daftar, dan tabel.
 
+### 📊 Profil dan Diagnosis
+
+- **Tahap berpikir (RMT):** persentase jawaban benar di tiap fase Input, Elaborasi, dan Output.
+- **Uji ulang setelah dibantu:** berapa soal yang tadinya salah kini sudah benar.
+- **Pantau strategi:** kebiasaan memantau cara belajar sendiri.
+- **Peta Kemampuan** yang menunjukkan kemampuan mana yang sudah kuat dan mana yang perlu diperkuat.
+
 ### 🔥 Motivasi Belajar
 
 - **XP dan level** dari Penjelajah sampai Juara Banding, sebagai jejak usaha belajar.
@@ -68,7 +91,6 @@ Bubo bisa dipasang di HP Android lewat file APK, atau langsung dibuka lewat brow
 - **Runtutan harian** dengan target 30 XP per hari.
 - **4 misi harian** yang mengikuti tahap Input, Elaborasi, Output, dan Refleksi.
 - **15 lencana** untuk kebiasaan belajar yang nyata.
-- **Peta Kemampuan** di Profil yang menunjukkan kemampuan mana yang sudah kuat dan mana yang perlu diperkuat.
 
 ### 🎨 Tampilan
 
@@ -80,8 +102,8 @@ Bubo bisa dipasang di HP Android lewat file APK, atau langsung dibuka lewat brow
 
 ## 📱 Unduh Aplikasi Android
 
-1. Klik tombol **Unduh APK Android** di bagian atas, atau buka halaman **[Releases](https://github.com/FikriYustiawann/bubo/releases)**.
-2. Buka file **Bubo-v1.0.0.apk** di HP Android.
+1. Klik tombol **Unduh APK Android** di atas, atau buka halaman **[Releases](https://github.com/FikriYustiawann/bubo/releases)**.
+2. Buka file **Bubo-v1.1.0.apk** di HP Android.
 3. Izinkan **Instal dari sumber tidak dikenal** jika diminta.
 4. Buka Bubo, masukkan nama, lalu mulai belajar.
 
@@ -92,6 +114,8 @@ Bubo bisa dipasang di HP Android lewat file APK, atau langsung dibuka lewat brow
 ## 🌐 Lewat Browser
 
 Tidak mau memasang apa pun? Buka **[fikriyustiawann.github.io/Bubo](https://fikriyustiawann.github.io/Bubo/)**, masukkan nama, lalu mulai belajar.
+
+> 🍎 **Pengguna iPhone:** buka lewat Safari, ketuk **Bagikan → Tambah ke Layar Utama** agar Bubo muncul seperti aplikasi.
 
 > 💾 Progres tersimpan di browser yang kamu pakai, jadi gunakan browser yang sama agar kemajuanmu tidak hilang.
 
