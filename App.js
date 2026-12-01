@@ -7,7 +7,7 @@ import { flushSaves, initStorage, load, saveLater } from './src/utils/storage';
 import { C, useSystemFont } from './src/duo/theme';
 import { T, Tap } from './src/duo/ui';
 import { MASCOT } from './src/duo/brand';
-import { QUESTS, dayKey, applyAnswer, applyFinish, claimQuest, heartsNow, markReflect, markRead, markWatched, normalize } from './src/duo/state';
+import { QUESTS, dayKey, applyAnswer, applyFinish, applyMonitor, claimQuest, heartsNow, markReflect, markRead, markWatched, normalize } from './src/duo/state';
 import Icon from './src/duo/Icon';
 import Materi from './src/duo/Materi';
 import { preloadSfx, sfx } from './src/duo/sound';
@@ -169,11 +169,12 @@ export default function App() {
   }, []);
 
   const onAnswer = (ex, ok) => commit(applyAnswer(ref.current, ex, ok, run.lesson.mode));
+  const onMonitor = (id) => commit(applyMonitor(ref.current, id));
   const onComplete = (res) => { const r = applyFinish(ref.current, res); commit(r.state); setRecap({ newBadges: r.newBadges }); };
   const onExit = (to) => {
     const title = run && run.lesson.title;
     setRun(null); setRecap(null);
-    if (to === 'tutor') { newChat(); setSeed(`Aku baru selesai "${title}". Ajak aku refleksi: apa yang sudah kupahami dan bagian mana yang masih membingungkan?`); setTab('tutor'); }
+    if (to === 'tutor') { newChat(); setSeed(`Aku baru selesai "${title}". Bantu aku refleksi dengan kerangka RMT, satu pertanyaan tiap kali: (1) bagian mana yang paling bikin aku mikir, (2) di tahap Input, Elaborasi, atau Output aku paling sering tersendat, (3) apa yang akan kulakukan berbeda di soal berikutnya.`); setTab('tutor'); }
     else if (to === 'latihan') setTab('latihan');
   };
 
@@ -207,7 +208,7 @@ export default function App() {
   let body;
   if (!ready) body = <View style={{ flex: 1 }} />;
   else if (!state.name) body = <FadeSlide key="onboard"><Onboard onDone={(name) => { commit({ ...state, name }); setChats((prev) => prev.map((c) => (hasUser(c) ? c : { ...c, msgs: [helloMsg(name)] }))); }} /></FadeSlide>;
-  else if (run) body = <FadeSlide key={`run${run.id}`}><Lesson key={run.id} lesson={run.lesson} mode={run.lesson.mode} hearts={heartsNow(state.hearts).n} onAnswer={onAnswer} onComplete={onComplete} recap={recap} onExit={onExit} /></FadeSlide>;
+  else if (run) body = <FadeSlide key={`run${run.id}`}><Lesson key={run.id} lesson={run.lesson} mode={run.lesson.mode} hearts={heartsNow(state.hearts).n} onAnswer={onAnswer} onComplete={onComplete} recap={recap} onExit={onExit} onMonitor={onMonitor} /></FadeSlide>;
   else body = (
     <View style={{ flex: 1 }}>
       <FadeSlide key={tab === 'materi' ? `materi:${topic || ''}` : tab} dy={12} ms={210}>
@@ -234,4 +235,5 @@ export default function App() {
       </View>
     </SafeAreaProvider>
   );
-}
+                    }
+              
