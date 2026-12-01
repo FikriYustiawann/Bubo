@@ -6,6 +6,7 @@ import { Bar, Btn, Confetti, CountUp, Input, PopIn, Reveal, T } from './ui';
 import { C, fonts } from './theme';
 import { checkAnswer, makeEx } from './engine';
 import { RMT_PHASES } from '../rmt';
+import { MONITOR } from './state';
 import { MASCOT } from './brand';
 import { sfx } from './sound';
 import { Rich } from './Math';
@@ -30,9 +31,18 @@ function Grid({ heads, rows }) {
   );
 }
 
+// Learning Activity RMT: analisis tugas -> rencana -> pelaksanaan -> refleksi.
+// Di pelajaran, sebelum soal esai pertama siswa diminta menulis rencana (tidak dinilai).
+const withRencana = (list, mode) => {
+  if (mode !== 'lesson') return list;
+  const at = list.findIndex((x) => x.type === 'essay');
+  if (at < 0) return list;
+  return [...list.slice(0, at), { type: 'rencana', id: 'rencana' }, ...list.slice(at)];
+};
+
 // mode: 'lesson' (hati berkurang bila salah) | 'practice' (tanpa risiko hati; selesai = +1 hati)
-export default function Lesson({ lesson, mode = 'lesson', hearts, onAnswer, onComplete, recap, onExit }) {
-  const init = useMemo(() => lesson.build(Date.now() % 100000000), [lesson]);
+export default function Lesson({ lesson, mode = 'lesson', hearts, onAnswer, onComplete, recap, onExit, onMonitor }) {
+  const init = useMemo(() => withRencana(lesson.build(Date.now() % 100000000), mode), [lesson]);
   const [queue, setQueue] = useState(init);
   const [i, setI] = useState(0);
   const [text, setText] = useState('');
@@ -43,6 +53,8 @@ export default function Lesson({ lesson, mode = 'lesson', hearts, onAnswer, onCo
   const [combo, setCombo] = useState(0);
   const [failed, setFailed] = useState(false);
   const [focus, setFocus] = useState(false);
+  const [rencana, setRencana] = useState('');
+  const [pantau, setPantau] = useState(null);
   const sheet = useRef(new Animated.Value(0)).current;
   const shake = useRef(new Animated.Value(0)).current;
   const sent = useRef(false);
@@ -68,7 +80,8 @@ export default function Lesson({ lesson, mode = 'lesson', hearts, onAnswer, onCo
     onAnswer(cur, ok);
     if (ok) { if (!cur.retry) setFirst((f) => f + 1); sfx(combo + 1 === 3 || combo + 1 === 5 || combo + 1 === 8 ? 'combo' : 'correct'); setCombo((c) => c + 1); return; }
     sfx('wrong'); setCombo(0); setMistakes((m) => m + 1);
-    setQueue((q) => [...q, { ...makeEx(cur.g, cur.s + 7919, cur.si)[0], retry: true, wk: cur.wk }]);
+    // Mediasi (penjelasan) lalu uji ulang langsung dengan angka baru, tepat setelah soal ini
+    setQueue((q) => [...q.slice(0, i + 1), { ...makeEx(cur.g, cur.s + 7919, cur.si)[0], retry: true, wk: cur.wk }, ...q.slice(i + 1)]);
     Animated.sequence([-8, 8, -6, 6, 0].map((v) => Animated.timing(shake, { toValue: v, duration: 60, useNativeDriver: true }))).start();
   };
 
@@ -77,7 +90,7 @@ export default function Lesson({ lesson, mode = 'lesson', hearts, onAnswer, onCo
     setI((n) => n + 1); setText(''); setStatus(null); setHintN(0);
   };
 
-  const restart = () => { sent.current = false; setQueue(lesson.build(Date.now() % 100000000)); setI(0); setText(''); setStatus(null); setHintN(0); setMistakes(0); setFirst(0); setCombo(0); setFailed(false); };
+  const restart = () => { sent.current = false; setQueue(withRencana(lesson.build(Date.now() % 100000000), mode)); setI(0); setText(''); setStatus(null); setHintN(0); setMistakes(0); setFirst(0); setCombo(0); setFailed(false); };
 
   if (failed) {
     return (
@@ -129,6 +142,14 @@ export default function Lesson({ lesson, mode = 'lesson', hearts, onAnswer, onCo
               </View>
             </PopIn>
           ))}
+          {mode === 'lesson' ? (
+            <View style={{ alignSelf: 'stretch', marginBottom: 8 }}>
+              <T style={{ fontWeight: '700', fontSize: 16, marginBottom: 8 }}>Pantau strategimu: bagaimana caramu tadi?</T>
+              {MONITOR.map((m) => (
+                <Btn key={m.id} label={m.t} color={pantau === m.id ? 'blue' : 'white'} onPress={() => { setPantau(m.id); onMonitor && onMonitor(m.id); }} style={{ marginBottom: 8 }} />
+              ))}
+            </View>
+          ) : null}
           <View style={{ height: 10 }} />
           <Reveal i={5} style={{ alignSelf: 'stretch' }}>
             <Btn label="LANJUT" onPress={() => onExit()} />
@@ -169,6 +190,20 @@ export default function Lesson({ lesson, mode = 'lesson', hearts, onAnswer, onCo
             <Rich size={20} lineHeight={28} style={{ marginTop: 18 }}>{cur.body}</Rich>
             {cur.panah ? <Panah {...cur.panah} /> : null}
             {cur.table ? <Grid heads={cur.table.heads} rows={cur.table.rows} /> : null}
+          </View>
+        )}
+
+        {cur.type === 'rencana' && (
+          <View>
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
+              <Owl size={84} mood="think" />
+              <View style={{ flex: 1, marginLeft: 14, marginBottom: 10, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, borderRadius: 18, padding: 14, backgroundColor: '#fff' }}>
+                <T style={{ fontWeight: '700', fontSize: 21 }}>Rencanakan dulu</T>
+              </View>
+            </View>
+            <Rich size={18} lineHeight={26} style={{ marginTop: 16 }}>{'Sebelum menghitung, tulis rencanamu: apa yang ditanya, data apa yang dipakai, dan hubungan apa yang akan kamu cari (senilai atau berbalik nilai?). Ini tidak dinilai, cukup sebagai persiapan.'}</Rich>
+            <TextInput multiline value={rencana} onChangeText={setRencana} placeholder="Tulis rencanamu di sini (boleh singkat)" placeholderTextColor="#94A3B8"
+              style={{ marginTop: 14, minHeight: 120, borderWidth: 2, borderBottomWidth: 4, borderColor: C.line, borderRadius: 16, padding: 14, backgroundColor: '#fff', fontFamily: fonts.r, fontSize: 17, color: C.ink, textAlignVertical: 'top' }} />
           </View>
         )}
 
@@ -215,8 +250,8 @@ export default function Lesson({ lesson, mode = 'lesson', hearts, onAnswer, onCo
 
       {!status && (
         <View style={{ padding: 16, borderTopWidth: 2, borderTopColor: C.line, flexDirection: 'row' }}>
-          {cur.type === 'card' ? (
-            <Btn label="LANJUT" color="blue" onPress={() => { setI((n) => n + 1); }} style={{ flex: 1 }} />
+          {cur.type === 'card' || cur.type === 'rencana' ? (
+            <Btn label="LANJUT" color="blue" onPress={() => { setRencana(''); setI((n) => n + 1); }} style={{ flex: 1 }} />
           ) : (
             <>
               {cur.hints && cur.hints.length > 0 ? <Btn label={hintN > 0 ? `PETUNJUK ${Math.min(hintN, cur.hints.length)}/${cur.hints.length}` : 'PETUNJUK'} color="white" disabled={hintN >= cur.hints.length} onPress={() => setHintN((h) => Math.min(h + 1, cur.hints.length))} style={{ marginRight: 12 }} /> : null}
