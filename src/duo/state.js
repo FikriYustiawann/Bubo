@@ -26,7 +26,7 @@ export const MIN_SAMPLE = 5;               // jumlah jawaban minimal sebelum kem
 export const FRESH = {
   v: 3, name: '', xp: 0, done: {}, streak: { n: 0, last: '' }, hearts: { n: MAX_HEARTS, t: 0 },
   daily: { date: '', xp: 0, ok: 0, perfect: 0, input: 0, fixed: 0, reflect: 0 }, claimed: {}, read: {}, watched: {}, days: {}, badges: {},
-  wrong: [], stats: { ok: 0, total: 0 }, skill: {}, fixed: 0, rhythm: 0,
+  wrong: [], stats: { ok: 0, total: 0 }, skill: {}, phase: {}, meta: {}, mediasi: { diuji: 0, berhasil: 0 }, fixed: 0, rhythm: 0,
 };
 
 // Dari mana XP berasal (ditampilkan di layar Misi agar jelas gunanya)
@@ -84,6 +84,9 @@ export function normalize(s, now = new Date()) {
     daily: { ...FRESH.daily, ...(s && s.daily) },
     watched: { ...((s && s.watched) || {}) },
     skill: { ...((s && s.skill) || {}) },
+    phase: { ...((s && s.phase) || {}) },
+    meta: { ...((s && s.meta) || {}) },
+    mediasi: { ...FRESH.mediasi, ...(s && s.mediasi) },
   };
   const today = dayKey(now);
   if (st.daily.date !== today) { st.daily = { ...FRESH.daily, date: today }; st.claimed = {}; }
@@ -136,6 +139,17 @@ export function mastery(s) {
     return { ...G, ok: a.ok, total: a.total, pct, level: pct == null ? 'baru' : pct >= 0.85 ? 'kuat' : pct >= 0.6 ? 'cukup' : 'lemah' };
   });
 }
+// Diagnosis per fase RMT: Input / Elaborasi / Output (hanya fase yang sudah cukup datanya)
+export const PHASE_KEYS = ['Input', 'Elaborasi', 'Output'];
+export function phaseMastery(s) {
+  return PHASE_KEYS.map((k) => {
+    const v = (s.phase && s.phase[k]) || { ok: 0, total: 0 };
+    const pct = v.total >= MIN_SAMPLE ? v.ok / v.total : null;
+    return { key: k, ok: v.ok, total: v.total, pct, level: pct == null ? 'baru' : pct >= 0.85 ? 'kuat' : pct >= 0.6 ? 'cukup' : 'lemah' };
+  });
+}
+export const weakestPhase = (s) => phaseMastery(s).filter((m) => m.pct != null).sort((a, b) => a.pct - b.pct)[0] || null;
+
 // Kemampuan yang paling perlu diperkuat (hanya yang sudah cukup datanya)
 export const weakest = (s) => mastery(s).filter((m) => m.pct != null).sort((a, b) => a.pct - b.pct)[0] || null;
 export const nextUnreadTopic = (s) => TOPICS.find((t) => !(s.read && s.read[t.id])) || null;
@@ -146,6 +160,10 @@ export function applyAnswer(s0, ex, ok, mode, now = new Date()) {
   s.stats = { ok: s.stats.ok + (ok ? 1 : 0), total: s.stats.total + 1 };
   if (ok) s.daily = { ...s.daily, ok: s.daily.ok + 1 };
   if (ex.g) { const p = s.skill[ex.g] || { ok: 0, total: 0 }; s.skill = { ...s.skill, [ex.g]: { ok: p.ok + (ok ? 1 : 0), total: p.total + 1 } }; }
+  // Diagnosis per fase RMT (Input / Elaborasi / Output): fase mana yang sering tersendat
+  if (ex.phase) { const p = s.phase[ex.phase] || { ok: 0, total: 0 }; s.phase = { ...s.phase, [ex.phase]: { ok: p.ok + (ok ? 1 : 0), total: p.total + 1 } }; }
+  // LPAD (uji - mediasi - uji ulang): soal ulang setelah penjelasan dihitung sebagai uji ulang
+  if (ex.retry) s.mediasi = { diuji: s.mediasi.diuji + 1, berhasil: s.mediasi.berhasil + (ok ? 1 : 0) };
   const k = `${ex.g}:${ex.si}`;
   const wasWrong = s.wrong.some((w) => `${w.g}:${w.si}` === k);
   const rest = s.wrong.filter((w) => `${w.g}:${w.si}` !== k);
@@ -160,6 +178,18 @@ export function applyAnswer(s0, ex, ok, mode, now = new Date()) {
     const h = heartsNow(s.hearts, now.getTime());
     s.hearts = { n: Math.max(0, h.n - 1), t: h.n >= MAX_HEARTS ? now.getTime() : h.t };
   }
+  return s;
+}
+
+// Metakognisi: siswa memantau strateginya sendiri setelah sesi pelajaran
+export const MONITOR = [
+  { id: 'tepat', t: 'Strategiku sudah tepat' },
+  { id: 'lewat', t: 'Ada langkah yang kulewati' },
+  { id: 'tebak', t: 'Aku sempat menebak' },
+];
+export function applyMonitor(s0, id, now = new Date()) {
+  const s = normalize(s0, now);
+  s.meta = { ...s.meta, [id]: (s.meta[id] || 0) + 1 };
   return s;
 }
 
@@ -243,4 +273,4 @@ export function markReflect(s0, now = new Date()) {
   s.daily = { ...s.daily, reflect: s.daily.reflect + 1 };
   if (s.daily.reflect === 1) bump(s, XP_REFLECT, now);
   return s;
-}
+    }
