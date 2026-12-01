@@ -10,10 +10,12 @@ Aplikasi belajar bergaya Duolingo dengan mentor AI yang dipandu *Rigorous Mathem
 
 <br />
 
-[![Buka Aplikasi](https://img.shields.io/badge/Buka%20Aplikasi-fikriyustiawann.github.io%2FBubo-1CB0F6?style=for-the-badge&logo=github&logoColor=white)](https://fikriyustiawann.github.io/Bubo/)
+[![Unduh APK](https://img.shields.io/badge/Unduh-APK%20Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/FikriYustiawann/bubo/releases/download/v1.0.0/Bubo-v1.0.0.apk)
+[![Buka Aplikasi](https://img.shields.io/badge/Buka-Versi%20Web-1CB0F6?style=for-the-badge&logo=googlechrome&logoColor=white)](https://fikriyustiawann.github.io/Bubo/)
 
 ![Expo](https://img.shields.io/badge/Expo-SDK%2058-000020?style=flat-square&logo=expo&logoColor=white)
 ![React Native](https://img.shields.io/badge/React%20Native-0.88-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Android](https://img.shields.io/badge/Android-APK-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Web](https://img.shields.io/badge/Web-Browser-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
 
 </div>
@@ -24,7 +26,7 @@ Aplikasi belajar bergaya Duolingo dengan mentor AI yang dipandu *Rigorous Mathem
 
 Bubo membantu siswa memahami materi **perbandingan senilai** dan **berbalik nilai** dengan cara yang tidak membosankan. Siswa tidak memilih pilihan ganda, melainkan **mengetik jawabannya sendiri**, sementara Bubo memberi petunjuk bertahap saat siswa kesulitan.
 
-Aplikasi ini bisa langsung dibuka lewat browser, tanpa perlu dipasang.
+Bubo bisa dipasang di HP Android lewat file APK, atau langsung dibuka lewat browser tanpa perlu dipasang.
 
 ---
 
@@ -76,9 +78,20 @@ Aplikasi ini bisa langsung dibuka lewat browser, tanpa perlu dipasang.
 
 ---
 
-## 🌐 Cara Memakai
+## 📱 Unduh Aplikasi Android
 
-Buka **[fikriyustiawann.github.io/Bubo](https://fikriyustiawann.github.io/Bubo/)**, masukkan nama, lalu mulai belajar.
+1. Klik tombol **Unduh APK Android** di bagian atas, atau buka halaman **[Releases](https://github.com/FikriYustiawann/bubo/releases)**.
+2. Buka file **Bubo-v1.0.0.apk** di HP Android.
+3. Izinkan **Instal dari sumber tidak dikenal** jika diminta.
+4. Buka Bubo, masukkan nama, lalu mulai belajar.
+
+> ⚠️ Aplikasi ini belum ada di Play Store, jadi Android akan menampilkan peringatan saat memasang. Itu normal untuk APK di luar Play Store.
+
+---
+
+## 🌐 Lewat Browser
+
+Tidak mau memasang apa pun? Buka **[fikriyustiawann.github.io/Bubo](https://fikriyustiawann.github.io/Bubo/)**, masukkan nama, lalu mulai belajar.
 
 > 💾 Progres tersimpan di browser yang kamu pakai, jadi gunakan browser yang sama agar kemajuanmu tidak hilang.
 
