@@ -7,7 +7,8 @@ import { FadeSlide } from './Transition';
 import { C, fonts } from './theme';
 import { ALL } from './lessons';
 import { TOPICS, VIDEOS } from './materiData';
-import { BADGES, MIN_SAMPLE, levelOf, mastery, streakNow, weakest, weekDays } from './state';
+import { BADGES, MIN_SAMPLE, MONITOR, levelOf, mastery, phaseMastery, streakNow, weakest, weakestPhase, weekDays } from './state';
+import { RMT_PHASES } from '../rmt';
 import { sfx } from './sound';
 
 const SEGS = [{ k: 'ringkas', l: 'Ringkasan', i: 'chart' }, { k: 'mampu', l: 'Kemampuan', i: 'target' }, { k: 'lencana', l: 'Lencana', i: 'medal' }];
@@ -219,10 +220,31 @@ const Skill = memo(function Skill({ m, open, onToggle, onMateri, onPractice }) {
 function Kemampuan({ state, onMateri, onPractice }) {
   const map = useMemo(() => mastery(state), [state]);
   const w = useMemo(() => weakest(state), [state]);
+  const phases = useMemo(() => phaseMastery(state), [state]);
+  const wp = useMemo(() => weakestPhase(state), [state]);
   const [open, setOpen] = useState(w ? w.id : null);
   return (
     <View>
       <T style={{ color: C.sub, fontSize: 15, lineHeight: 22, marginBottom: 12 }}>Dihitung dari jawabanmu yang sebenarnya (minimal {MIN_SAMPLE} jawaban per bagian). Inilah ukuran paham, bukan XP. Ketuk kartu untuk detail.</T>
+      <Card>
+        <T style={{ fontWeight: '700', fontSize: 17, marginBottom: 8 }}>Tahap berpikir (RMT)</T>
+        {phases.map((p) => (
+          <View key={p.key} style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 6 }}>
+            <View style={{ backgroundColor: RMT_PHASES[p.key].color, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 1, marginRight: 10 }}>
+              <T style={{ color: C.navy, fontSize: 11, fontWeight: '700', letterSpacing: 1 }}>{RMT_PHASES[p.key].label}</T>
+            </View>
+            <T style={{ flex: 1, fontSize: 15, color: C.sub }}>{p.pct == null ? 'belum cukup data' : `${Math.round(p.pct * 100)}% benar (${p.ok}/${p.total})`}</T>
+          </View>
+        ))}
+        {wp && wp.pct < 0.85 ? <T style={{ fontSize: 15, lineHeight: 22, marginTop: 6 }}>Tahap yang paling tersendat: <T style={{ fontWeight: '700', fontSize: 15 }}>{RMT_PHASES[wp.key].label}</T>. Coba periksa dulu {RMT_PHASES[wp.key].hint.toLowerCase()} sebelum menghitung.</T> : null}
+        {state.mediasi && state.mediasi.diuji > 0 ? <T style={{ fontSize: 15, lineHeight: 22, marginTop: 8 }}>Uji ulang setelah dibantu: <T style={{ fontWeight: '700', fontSize: 15 }}>{state.mediasi.berhasil} dari {state.mediasi.diuji}</T> soal yang tadinya salah sekarang benar.</T> : null}
+        {MONITOR.some((m) => state.meta && state.meta[m.id]) ? (
+          <View style={{ marginTop: 10 }}>
+            <T style={{ fontWeight: '700', fontSize: 15, marginBottom: 4 }}>Pantau strategi</T>
+            {MONITOR.map((m) => <T key={m.id} style={{ fontSize: 15, color: C.sub }}>{m.t}: {(state.meta && state.meta[m.id]) || 0}x</T>)}
+          </View>
+        ) : null}
+      </Card>
       {w && w.pct < 0.85 ? (
         <Card style={{ backgroundColor: C.goldL, borderColor: C.gold, flexDirection: 'row', alignItems: 'center' }}>
           <Icon name="bulb" size={34} live />
