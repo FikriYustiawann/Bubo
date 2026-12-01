@@ -9,24 +9,15 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      EXPO_PUBLIC_AI_API_KEY: ${{ secrets.EXPO_PUBLIC_AI_API_KEY }}
-      EXPO_PUBLIC_AI_BASE_URL: ${{ secrets.EXPO_PUBLIC_AI_BASE_URL }}
-      EXPO_PUBLIC_AI_MODEL: ${{ secrets.EXPO_PUBLIC_AI_MODEL }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Cek secret terisi
-        run: |
-          for v in EXPO_PUBLIC_AI_API_KEY EXPO_PUBLIC_AI_BASE_URL EXPO_PUBLIC_AI_MODEL; do
-            if [ -z "${!v}" ]; then echo "::error::Secret $v kosong"; exit 1; fi
-          done
-
       - name: Buat file .env
+        env:
+          ENV_FILE: ${{ secrets.ENV_FILE }}
         run: |
-          echo "EXPO_PUBLIC_AI_API_KEY=$EXPO_PUBLIC_AI_API_KEY" > .env
-          echo "EXPO_PUBLIC_AI_BASE_URL=$EXPO_PUBLIC_AI_BASE_URL" >> .env
-          echo "EXPO_PUBLIC_AI_MODEL=$EXPO_PUBLIC_AI_MODEL" >> .env
+          if [ -z "$ENV_FILE" ]; then echo "::error::Secret ENV_FILE kosong"; exit 1; fi
+          printf '%s\n' "$ENV_FILE" > .env
 
       - uses: actions/setup-node@v4
         with:
