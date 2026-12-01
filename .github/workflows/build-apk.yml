@@ -16,6 +16,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Cek secret terisi
+        run: |
+          for v in EXPO_PUBLIC_AI_API_KEY EXPO_PUBLIC_AI_BASE_URL EXPO_PUBLIC_AI_MODEL; do
+            if [ -z "${!v}" ]; then echo "::error::Secret $v kosong"; exit 1; fi
+          done
+
+      - name: Buat file .env
+        run: |
+          echo "EXPO_PUBLIC_AI_API_KEY=$EXPO_PUBLIC_AI_API_KEY" > .env
+          echo "EXPO_PUBLIC_AI_BASE_URL=$EXPO_PUBLIC_AI_BASE_URL" >> .env
+          echo "EXPO_PUBLIC_AI_MODEL=$EXPO_PUBLIC_AI_MODEL" >> .env
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -29,7 +41,7 @@ jobs:
 
       - run: npx expo prebuild --platform android
 
-      - run: cd android && ./gradlew assembleRelease
+      - run: cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
 
       - run: mv android/app/build/outputs/apk/release/app-release.apk Bubo-v1.0.0.apk
 
