@@ -90,6 +90,7 @@ Buka **[fikriyustiawann.github.io/Bubo](https://fikriyustiawann.github.io/Bubo/)
 
 ### **Fikri Yustiawan**
 
+🆔 NIM 2225250075
 🎓 Pendidikan Matematika
 🏛️ FKIP Universitas Sultan Ageng Tirtayasa
 
