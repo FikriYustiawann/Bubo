@@ -45,8 +45,11 @@ Bubo (mentor AI) di Bubo (`src/rmt.js`).
 | Konsep RMT | Wujud di aplikasi |
 |---|---|
 | Alat psikologis (tabel, rumus, nilai satuan) | Kartu penjelasan tiap unit; soal meminta siswa menghitung nilai satuan/konstanta lebih dulu |
-| Learning Activity (analisis - rencana - refleksi) | Soal bertahap (langkah demi langkah) dan tombol "Refleksi bareng Bubo" di akhir pelajaran |
+| Learning Activity (analisis - rencana - refleksi) | Langkah "Rencanakan dulu" sebelum soal esai pertama (tidak dinilai); soal bertahap; tombol "Refleksi bareng Bubo" di akhir pelajaran dengan pertanyaan pemandu RMT |
 | MLE: intensionalitas, transendensi, makna | Bubo menyebut tujuan langkah, mengaitkan ke aturan umum, menjelaskan mengapa penting |
-| Fungsi kognitif Input/Elaborasi/Output | Tiap soal diberi lencana fase (INPUT/ELABORASI/OUTPUT); balasan AI juga diberi lencana fase |
+| Fungsi kognitif Input/Elaborasi/Output | Tiap soal diberi lencana fase (INPUT/ELABORASI/OUTPUT); balasan AI juga diberi lencana fase; diagnosis per fase di Profil ("Tahap berpikir (RMT)") |
 | Anti trial-and-error, rigor | Jawaban esai (bukan pilihan ganda), petunjuk bertingkat, penjelasan langkah saat salah |
+| Uji - mediasi - uji ulang (LPAD) | Salah -> penjelasan (mediasi) -> soal ulang dengan angka baru langsung setelah soal itu |
 | Representasi - Manipulasi - Validasi | Susun tabel/rumus -> hitung -> cek masuk akal; soal salah diulang dengan angka baru |
+
+Catatan: fitur di atas belum diuji langsung di perangkat; logika diagnosis per fase sudah diuji dengan data contoh.
